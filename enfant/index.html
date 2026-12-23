@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jeux enfant</title><link rel="stylesheet" href="../s.css"><style>
-#z button{font-size:11vw;min-width:22vw;min-height:20vw;vertical-align:middle}#q{font-size:12vw;margin:12px;line-height:1.3}#z svg{width:22vw;height:22vw}#q svg{width:45vw;height:45vw}#q td{width:12vw;height:12vw;font-size:8vw}</style></head><body>
+#z button{font-size:11vw;min-width:22vw;min-height:20vw;vertical-align:middle}#q{font-size:12vw;margin:12px;line-height:1.3}#z svg{width:22vw;height:22vw}#q svg{width:45vw;height:45vw}#q td{width:12vw;height:12vw;font-size:8vw}#nav a.ic{display:inline-block;width:28vw;min-height:28vw;margin:1.2vw;padding:4px 0;vertical-align:top;font-size:16px;border-radius:14px}#nav a.ic b{display:block;height:17vw;line-height:17vw;font-size:9vw;white-space:nowrap}#nav a.ic svg{width:15vw;height:15vw;vertical-align:middle}.mor #q td{width:29vw;height:29vw;font-size:20vw;border-width:4px}.p4 #q td{width:13.5vw;height:13.5vw;font-size:11vw;border-width:3px}.dam #q td{width:15.5vw;height:15.5vw;font-size:12vw}.mem #q td,.maj #q td{width:23vw;height:23vw;font-size:13vw;border-width:4px}.taq #q td,.sud #q td{width:23vw;height:23vw;font-size:13vw;border-width:4px}#m{font-size:26px;font-weight:bold}</style></head><body>
 <div id="nav" class="menu"></div><div id="g" style="display:none"><a href="#" onclick="home();return false">Jeux</a><p id="m"></p><div id="q"></div><div id="z"></div></div><script>
 function $(i){return document.getElementById(i)}
 function rnd(n){return Math.floor(Math.random()*n)}
@@ -13,15 +13,19 @@ var W=[['mo','to',ci(22,70,16)+ci(78,70,16)+pa('M22 70L40 48H62L78 70M62 48L68 3
 ['sa','pin',pa('M50 6L26 36H38L18 62H34L12 84H88L66 62H82L62 36H74ZM44 84V96H56V84')],
 ['ba','teau',pa('M10 68H90L76 88H24ZM50 68V10M50 14L82 58H50M46 22L20 58H46')],
 ['bal','lon',ci(50,40,32)+pa('M50 72L44 80H56ZM50 80C40 88 60 90 50 98')],
+['au','to',pa('M8 70V52H22L34 32H66L80 52H92V70Z M38 40V52H68L60 40Z')+ci(28,72,11)+ci(72,72,11)],
+['so','leil',ci(50,50,20)+pa('M50 6V22M50 78V94M6 50H22M78 50H94M19 19L30 30M70 70L81 81M81 19L70 30M30 70L19 81')],
+['pois','son',pa('M10 50C30 18 66 22 76 50C66 78 30 82 10 50ZM76 50L94 30V70Z')+ci(30,44,4)],
 ['mai','son',pa('M12 46L50 12L88 46M20 40V90H80V40M42 90V64H58V90')]];
 var G={mot:'Le mot et l’image',des:'Le mot en désordre',cpt:'Compter',intr:'Trouve l’intrus',suite:'Suite logique',lab:'Labyrinthe'};
 var cur,S=['●','■','▲','★','◆','♥'],good,typed,pos,maze,goal;
 function home(){$('g').style.display='none';$('nav').style.display='block'}
-function play(k){cur=k;$('nav').style.display='none';$('g').style.display='block';next()}
+var stars=0,last='';
+function play(k){cur=k;$('g').className=k;$('nav').style.display='none';$('g').style.display='block';next()}
 function btn(label,call){return '<button onclick="'+call+'">'+label+'</button>'}
-function answer(ok){if(ok){$('m').innerHTML='Bravo !';$('z').innerHTML=btn('Encore','next()')}else $('m').innerHTML='Essaie encore'}
+function answer(ok){if(ok){stars++;$('m').innerHTML='<span style="font-size:14vw">★</span><br>Bravo ! '+stars+' ★';$('z').innerHTML=btn('Encore','next()')}else $('m').innerHTML='Essaie encore'}
 function choices(list,right){$('z').innerHTML=mix(list).map(function(x){return btn(x[1],'answer('+(x[0]===right)+')')}).join('')}
-function next(){var q=$('q'),z=$('z'),m=$('m'),w=mix(W.slice()),s=mix(S.slice()),i,n,h;m.innerHTML=G[cur];
+function next(){var q=$('q'),z=$('z'),m=$('m'),w=mix(W.slice()),s=mix(S.slice()),i,n,h;if(w[0][0]==last)w.push(w.shift());last=w[0][0];m.innerHTML=G[cur];
 if(cur=='mot'){q.innerHTML=w[0][0]+w[0][1];choices([0,1,2].map(function(i){return [i,svg(w[i][2])]}),0)}
 if(cur=='des'){good=w[0][0]+w[0][1];typed='';q.innerHTML=svg(w[0][2])+'<div id="t">&nbsp;</div>';var p=[w[0][0],w[0][1]];if(Math.random()<.8)p.reverse();z.innerHTML=p.map(function(x){return btn(x,"syl(this,'"+x+"')")}).join('')}
 if(cur=='cpt'){n=1+rnd(9);h='';for(i=0;i<n;i++)h+='★ ';q.innerHTML=h;var o=[n];while(o.length<3){i=1+rnd(9);if(o.indexOf(i)<0)o.push(i)}choices(o.map(function(x){return [x,x]}),n)}
@@ -83,7 +87,7 @@ function three(a,r){return mix(a.filter(function(x){return x!==r})).slice(0,3)}
 var NEW={
 let:['La bonne lettre',function(){var l=A[rnd(A.length)];quiz(l,l,three(A,l))}],
 syl:['Fabrique la syllabe',function(){var c='lmrsptv'.split(''),v='aeiou'.split(''),x=c[rnd(7)],y=v[rnd(5)];quiz('Fabrique « '+x+y+' »<div id="t"></div>','',[]);good=x+y;var t='';$('z').innerHTML=mix([x,c[(c.indexOf(x)+1)%7],y,v[(v.indexOf(y)+1)%5]]).map(function(k){return btn(k,"sy('"+k+"')")}).join('')}],
-maj:['Majuscules',function(){var l=[];mix(A.slice()).slice(0,6).forEach(function(c){l.push([c,c],[c,c.toUpperCase()])});mem(l)}],
+maj:['Memory des lettres',function(){var l=[];mix(A.slice()).slice(0,6).forEach(function(c){l.push([c,c],[c,c])});mem(l)}],
 rim:['La rime',function(){var p=mix([['moto','photo'],['bateau','gâteau'],['sapin','lapin'],['lune','prune'],['rat','chat'],['poule','boule']]);quiz('Qui rime avec<br>'+p[0][0]+' ?',p[0][1],[p[1][1],p[2][1],p[3][1]])}],
 add:['Additions',function(){var a=1+rnd(5),b=1+rnd(4),s=a+b;quiz(new Array(a+1).join('★')+'<br>+<br>'+new Array(b+1).join('★'),s,three([1,2,3,4,5,6,7,8,9],s))}],
 plus:['Le plus grand tas',function(){var a=mix([1,2,3,4,5,6,7,8]).slice(0,3),m=Math.max.apply(null,a);$('q').innerHTML='Où y en a-t-il le plus ?';choices(a.map(function(n){return [n,new Array(n+1).join('•')]}),m)}],
@@ -99,5 +103,6 @@ function sy(k){typedS=(typedS+k).slice(-2);$('t').innerHTML=typedS;if(typedS.len
 Object.keys(NEW).forEach(function(k){G[k]=NEW[k][0];EX[k]=function(){zeroQ();typedS='';NEW[k][1]()}});
 function zeroQ(){done=false;$('z').innerHTML='';$('q').innerHTML=''}
 var CAT={'Lecture':'let syl maj rim mot des pen','Nombres':'cpt add plus ran','Logique':'intr suite lab mem taq sud omb nav','À jouer':'mor p4 dam car'};
-var k,h='<h1>Jeux enfant</h1>';for(k in CAT){h+='<h1>'+k+'</h1>';CAT[k].split(' ').forEach(function(g){h+='<a href="#" style="display:inline-block;width:38%;margin:5px;vertical-align:top;font-size:24px" onclick="play(\''+g+'\');return false">'+G[g]+'</a>'})}$('nav').innerHTML=h+'<br><a href="../index.html">Retour</a>';
+var IC={let:'a',syl:'ma',maj:'A A',rim:'♫',mot:svg(W[2][2]),des:svg(W[0][2]),pen:'_ a',cpt:'123',add:'1+2',plus:'•••',ran:'1→9',intr:'●●■',suite:'●■●',lab:svg(pa('M10 10H90V90H10M30 10V70H70V30H50V50')),mem:'★?',taq:svg(pa('M10 10H90V90H10ZM37 10V90M63 10V90M10 37H90M10 63H90')),sud:'▲◆',omb:svg(W[3][2]).replace('fill="none"','fill="#000"'),nav:svg(W[4][2]),mor:'×○',p4:'●○',dam:svg(pa('M10 10H90V90H10ZM50 10V90M10 50H90')+'<path fill="#000" d="M10 10H50V50H10ZM50 50H90V90H50Z"/>'),car:svg(ci(20,20,6)+ci(80,20,6)+ci(20,80,6)+ci(80,80,6)+pa('M20 20H80V80H20Z'))};
+var k,h='<h1>Jeux enfant</h1>';for(k in CAT){h+='<h1>'+k+'</h1>';CAT[k].split(' ').forEach(function(g){h+='<a href="#" class="ic" onclick="play(\''+g+'\');return false"><b>'+IC[g]+'</b>'+G[g]+'</a>'})}$('nav').innerHTML=h+'<br><a href="../index.html">Retour</a>';
 </script></body></html>

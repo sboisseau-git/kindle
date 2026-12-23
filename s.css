@@ -6,3 +6,7 @@ table{margin:6px auto;border-collapse:collapse;table-layout:fixed}
 td{border:1px solid #000;text-align:center;padding:0;overflow:hidden;line-height:1}
 p{margin:4px;font-size:20px}
 .menu a{display:block;margin:12px;padding:3vh 0;font-size:34px}
+body,button,a{text-transform:uppercase;font-family:Arial,Helvetica,sans-serif}
+a,button{border-width:4px;border-radius:16px;box-shadow:0 5px 0 #000}
+button:disabled{color:#999;border-color:#999;box-shadow:none}
+h1{letter-spacing:2px}
