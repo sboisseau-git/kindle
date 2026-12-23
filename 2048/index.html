@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2048</title><link rel="stylesheet" href="../s.css"></head><body><div id="top"><a href="../index.html">Menu</a> <button onclick="start()">Rejouer</button><p id="m">2048</p></div><table id="g"></table><div id="bot"><button onclick="move(2)">▲</button><br><button onclick="move(0)">◀</button><button onclick="move(3)">▼</button><button onclick="move(1)">▶</button></div><script src="../c.js"></script><script>var v,score;
+function tap(){}
+function add(){var e=[];v.forEach(function(x,i){if(!x)e.push(i)});if(e.length)v[shuffle(e)[0]]=Math.random()<.9?2:4}
+function start(){v=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0];score=0;add();add();draw()}
+function idx(d,l,k){return d==0?l*4+k:d==1?l*4+3-k:d==2?k*4+l:(3-k)*4+l}
+function slide(d){var ch=false,l,k;for(l=0;l<4;l++){var a=[],o=[];for(k=0;k<4;k++)if(v[idx(d,l,k)])a.push(v[idx(d,l,k)]);for(k=0;k<a.length;k++){if(a[k]==a[k+1]){o.push(a[k]*2);score+=a[k]*2;k++}else o.push(a[k])}for(k=0;k<4;k++){var n=o[k]||0;if(v[idx(d,l,k)]!=n)ch=true;v[idx(d,l,k)]=n}}return ch}
+function move(d){if(slide(d)){add();draw()}}
+function stuck(){var s=v.slice(),p=score,d,c=false;for(d=0;d<4;d++){if(slide(d))c=true;v=s.slice()}score=p;return !c}
+function draw(){v.forEach(function(x,i){var e=$('c'+i);e.innerHTML=x||'';e.style.fontSize=Math.floor(e.offsetWidth*(x>999?.3:.42))+'px';e.style.fontWeight='bold';e.style.borderWidth='3px'});$('m').innerHTML='Score : '+score+(stuck()?' (partie finie)':v.indexOf(2048)>=0?' (gagné !)':'')}
+grid(4);start()</script></body></html>

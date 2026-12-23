@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jeux enfant</title><link rel="stylesheet" href="../s.css"><style>
+#z button{font-size:11vw;min-width:22vw;min-height:20vw;vertical-align:middle}#q{font-size:12vw;margin:12px;line-height:1.3}#z svg{width:22vw;height:22vw}#q svg{width:45vw;height:45vw}#q td{width:12vw;height:12vw;font-size:8vw}</style></head><body>
+<div id="nav" class="menu"></div><div id="g" style="display:none"><a href="#" onclick="home();return false">Jeux</a><p id="m"></p><div id="q"></div><div id="z"></div></div><script>
+function $(i){return document.getElementById(i)}
+function rnd(n){return Math.floor(Math.random()*n)}
+function mix(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),x=a[i];a[i]=a[j];a[j]=x}return a}
+function svg(p){return '<svg viewBox="0 0 100 100" fill="none" stroke="#000" stroke-width="4" stroke-linejoin="round">'+p+'</svg>'}
+function ci(x,y,r){return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'"/>'}
+function pa(d){return '<path d="'+d+'"/>'}
+var W=[['mo','to',ci(22,70,16)+ci(78,70,16)+pa('M22 70L40 48H62L78 70M62 48L68 30H80M36 48H56V60H40Z')],
+['vé','lo',ci(22,68,18)+ci(78,68,18)+pa('M22 68L40 40H68L50 68H22M40 40L50 68M78 68L66 30H76M34 40H46')],
+['lu','ne',pa('M62 10C20 10 10 55 30 75C45 92 75 92 88 72C50 80 30 40 62 10Z')],
+['sa','pin',pa('M50 6L26 36H38L18 62H34L12 84H88L66 62H82L62 36H74ZM44 84V96H56V84')],
+['ba','teau',pa('M10 68H90L76 88H24ZM50 68V10M50 14L82 58H50M46 22L20 58H46')],
+['bal','lon',ci(50,40,32)+pa('M50 72L44 80H56ZM50 80C40 88 60 90 50 98')],
+['mai','son',pa('M12 46L50 12L88 46M20 40V90H80V40M42 90V64H58V90')]];
+var G={mot:'Le mot et l’image',des:'Le mot en désordre',cpt:'Compter',intr:'Trouve l’intrus',suite:'Suite logique',lab:'Labyrinthe'};
+var cur,S=['●','■','▲','★','◆','♥'],good,typed,pos,maze,goal;
+function home(){$('g').style.display='none';$('nav').style.display='block'}
+function play(k){cur=k;$('nav').style.display='none';$('g').style.display='block';next()}
+function btn(label,call){return '<button onclick="'+call+'">'+label+'</button>'}
+function answer(ok){if(ok){$('m').innerHTML='Bravo !';$('z').innerHTML=btn('Encore','next()')}else $('m').innerHTML='Essaie encore'}
+function choices(list,right){$('z').innerHTML=mix(list).map(function(x){return btn(x[1],'answer('+(x[0]===right)+')')}).join('')}
+function next(){var q=$('q'),z=$('z'),m=$('m'),w=mix(W.slice()),s=mix(S.slice()),i,n,h;m.innerHTML=G[cur];
+if(cur=='mot'){q.innerHTML=w[0][0]+w[0][1];choices([0,1,2].map(function(i){return [i,svg(w[i][2])]}),0)}
+if(cur=='des'){good=w[0][0]+w[0][1];typed='';q.innerHTML=svg(w[0][2])+'<div id="t">&nbsp;</div>';var p=[w[0][0],w[0][1]];if(Math.random()<.8)p.reverse();z.innerHTML=p.map(function(x){return btn(x,"syl(this,'"+x+"')")}).join('')}
+if(cur=='cpt'){n=1+rnd(9);h='';for(i=0;i<n;i++)h+='★ ';q.innerHTML=h;var o=[n];while(o.length<3){i=1+rnd(9);if(o.indexOf(i)<0)o.push(i)}choices(o.map(function(x){return [x,x]}),n)}
+if(cur=='intr'){q.innerHTML='Lequel est différent ?';choices([[0,s[0]],[0,s[0]],[0,s[0]],[1,s[1]]],1)}
+if(cur=='suite'){q.innerHTML=[s[0],s[1],s[0],s[1],s[0],'?'].join(' ');choices([[0,s[0]],[1,s[1]],[2,s[2]]],1)}
+if(cur=='lab')newMaze();if(EX[cur])EX[cur]()}
+function syl(b,x){b.disabled=true;typed+=x;$('t').innerHTML=typed;if(b.parentNode.querySelectorAll('button:not([disabled])').length==0){if(typed==good)answer(true);else{$('m').innerHTML='Essaie encore';$('z').innerHTML=btn('Recommencer','retry()')}}}
+function retry(){typed='';$('t').innerHTML='&nbsp;';$('m').innerHTML=G[cur];var a=good,w=W.filter(function(x){return x[0]+x[1]==a})[0];$('z').innerHTML=[w[1],w[0]].map(function(x){return btn(x,"syl(this,'"+x+"')")}).join('')}
+var N=7;
+function newMaze(){var i;maze=[];for(i=0;i<N*N;i++)maze.push(1);(function dig(x,y){maze[y*N+x]=0;mix([[2,0],[-2,0],[0,2],[0,-2]]).forEach(function(d){var a=x+d[0],b=y+d[1];if(a>=0&&b>=0&&a<N&&b<N&&maze[b*N+a]){maze[(y+d[1]/2)*N+x+d[0]/2]=0;dig(a,b)}})})(0,0);pos=0;goal=N*N-1;drawMaze();
+$('z').innerHTML=btn('▲','go(0,-1)')+'<br>'+btn('◀','go(-1,0)')+btn('▼','go(0,1)')+btn('▶','go(1,0)')}
+function drawMaze(){var h='<table>',r,c,i;for(r=0;r<N;r++){h+='<tr>';for(c=0;c<N;c++){i=r*N+c;h+='<td style="background:'+(maze[i]?'#000':'#fff')+'">'+(i==pos?'●':i==goal?'★':'')+'</td>'}h+='</tr>'}$('q').innerHTML=h+'</table>'}
+function go(x,y){var a=pos%N+x,b=Math.floor(pos/N)+y;if(pos==goal||a<0||b<0||a>=N||b>=N||maze[b*N+a])return;pos=b*N+a;drawMaze();if(pos==goal)answer(true)}
+var B,sel,done,word,found,lives,chain;
+function board(n,cols,cell,act){var h='<table>',i,r=B.length/cols;for(i=0;i<B.length;i++){if(i%cols==0)h+='<tr>';h+='<td onclick="'+act+'('+i+')" '+cell(i)+'</td>'}$('q').innerHTML=h+'</table>'}
+function end(t){done=true;$('m').innerHTML=t;$('z').innerHTML=btn('Rejouer','next()')}
+var PC=['','●','○'];
+function win(cols,p,len){var r=B.length/cols;return B.some(function(v,i){if(v!=p)return false;return [[1,0],[0,1],[1,1],[-1,1]].some(function(d){for(var k=1;k<len;k++){var x=i%cols+d[0]*k,y=Math.floor(i/cols)+d[1]*k;if(x<0||x>=cols||y>=r||B[y*cols+x]!=p)return false}return true})})}
+function free(cols){var o=[],i,j;if(cols==3){for(i=0;i<9;i++)if(!B[i])o.push(i)}else for(i=0;i<7;i++)for(j=5;j>=0;j--)if(!B[j*7+i]){o.push(j*7+i);break}return o}
+function turn(i,cols,len){B[i]=1;if(win(cols,1,len))return end('Bravo, tu as gagné !');var f=free(cols);if(!f.length)return end('Égalité');var c=f[rnd(f.length)];[1,2].forEach(function(p){f.forEach(function(j){B[j]=p;if(win(cols,p,len)&&(p==2||Math.random()<.5))c=j;B[j]=0})});B[c]=2;if(win(cols,2,len))return end('La liseuse gagne');if(!free(cols).length)end('Égalité')}
+function dm(){board(0,3,function(i){return '>'+PC[B[i]]},'mt')}
+function mt(i){if(done||B[i])return;turn(i,3,3);dm()}
+function d4(){board(0,7,function(i){return '>'+PC[B[i]]},'pt')}
+function pt(i){if(done)return;var f=free(7).filter(function(j){return j%7==i%7});if(!f.length)return;turn(f[0],7,4);d4()}
+function moves(i,only){var o=[],p=B[i],x=i%6,y=Math.floor(i/6),f=p==1?-1:1;[-1,1].forEach(function(dx){[-1,1].forEach(function(dy){var a=x+dx,b=y+dy,A=x+2*dx,C=y+2*dy;if(a<0||b<0||a>5||b>5)return;var n=b*6+a;if(!B[n]){if(!only&&dy==f)o.push({to:n})}else if(B[n]!=p&&A>=0&&C>=0&&A<6&&C<6&&!B[C*6+A])o.push({to:C*6+A,eat:n})})});return o}
+function all(p){var o=[];B.forEach(function(v,i){if(v==p)moves(i).forEach(function(m){m.from=i;o.push(m)})});return o}
+function dd(){var t=sel<0?[]:moves(sel,chain).map(function(m){return m.to});board(0,6,function(i){var dark=(i%6+Math.floor(i/6))%2;return 'style="background:'+(i==sel?'#000;color:#fff':dark?'#bbb':'#fff')+'">'+(t.indexOf(i)>=0?'·':PC[B[i]])},'dt')}
+function apply(m,from){B[m.to]=B[from];B[from]=0;if(m.eat!==undefined)B[m.eat]=0}
+function over(){if(B.some(function(v,i){return v==1&&i<6})||!all(2).length){end('Bravo, tu as gagné !');return true}if(B.some(function(v,i){return v==2&&i>=30})||!all(1).length){end('La liseuse gagne');return true}return false}
+function dt(i){if(done)return;var m=sel<0?null:moves(sel,chain).filter(function(m){return m.to==i})[0];
+if(!m){if(!chain&&B[i]==1)sel=i;return dd()}
+apply(m,sel);if(m.eat!==undefined&&moves(m.to,true).length){sel=m.to;chain=true;return dd()}sel=-1;chain=false;if(!over()){var l=all(2),e=l.filter(function(m){return m.eat!==undefined});if(e.length)l=e;var c=l[rnd(l.length)];apply(c,c.from);while(c.eat!==undefined&&moves(c.to,true).length){var n=moves(c.to,true)[0];apply(n,c.to);c=n}over()}dd()}
+function pend(){var w=W[rnd(W.length)];word=(w[0]+w[1]).replace('é','e').toUpperCase();found={};lives=7;$('q').innerHTML=svg(w[2])+'<div id="t"></div><div id="l"></div>';$('z').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c){return '<button style="font-size:7vw;min-width:13vw;min-height:11vw;padding:4px" onclick="letter(this,\''+c+'\')">'+c+'</button>'}).join('');show()}
+function show(){$('t').innerHTML=word.split('').map(function(c){return found[c]?c:'_'}).join(' ');$('l').innerHTML=new Array(lives+1).join('♥')}
+function letter(b,c){if(done)return;b.disabled=true;found[c]=1;if(word.indexOf(c)<0)lives--;show();if(word.split('').every(function(c){return found[c]}))end('Bravo !');else if(!lives)end('Le mot était '+word)}
+function zero(n){B=[];for(var i=0;i<n;i++)B.push(0);done=false;$('z').innerHTML=''}
+var EX={mor:function(){zero(9);dm()},p4:function(){zero(42);d4()},dam:function(){zero(36);for(var i=0;i<36;i++)if((i%6+Math.floor(i/6))%2){if(i<12)B[i]=2;if(i>=24)B[i]=1}sel=-1;chain=false;dd()},pen:function(){done=false;pend()}};
+G.mor='Morpion';G.p4='Puissance 4';G.dam='Dames';G.pen='Le mot caché';
+var A='abcdefilmnoprstuv'.split(''),first,num,who,sc,hid,hits,sol;
+function quiz(html,right,others){$('q').innerHTML=html;choices([[right,right]].concat(others.map(function(x){return [x,x]})),right)}
+function cells(n,act,f){var h='<table>',i;for(i=0;i<B.length;i++){if(i%n==0)h+='<tr>';h+='<td onclick="'+act+'('+i+')">'+f(i)+'</td>'}$('q').innerHTML=h+'</table>'}
+function mem(list){B=mix(list);first=-1;open={};wait=false;md()}
+var open,wait;
+function md(){cells(4,'mc',function(i){return open[i]?B[i][1]:'?'})}
+function mc(i){if(done||wait||open[i])return;open[i]=1;md();if(first<0){first=i;return}var j=first;first=-1;if(B[i][0]!=B[j][0]){wait=true;setTimeout(function(){delete open[i];delete open[j];wait=false;md()},1500)}else if(Object.keys(open).length==B.length)end('Bravo !')}
+function tq(){cells(3,'tm',function(i){return B[i]||''})}
+function adj(i){var g=B.indexOf(0);return Math.abs(i%3-g%3)+Math.abs(Math.floor(i/3)-Math.floor(g/3))==1}
+function swap(i){B[B.indexOf(0)]=B[i];B[i]=0}
+function tm(i){if(done||!adj(i))return;swap(i);tq();if(B.join('')=='123456780')end('Bravo !')}
+function sk(){cells(4,'sc4',function(i){return B[i]?S[B[i]-1]:''})}
+function sc4(i){if(done||hid.indexOf(i)<0)return;B[i]=(B[i]+1)%5;sk();if(B.every(function(v,j){return v==sol[j]}))end('Bravo !')}
+function rg(){$('q').innerHTML='Touche les nombres dans l’ordre';$('z').innerHTML=mix([1,2,3,4,5,6,7,8,9,10]).map(function(n){return btn(n,'rt(this,'+n+')')}).join('')}
+function rt(b,n){if(n!=num)return $('m').innerHTML='Essaie encore';b.disabled=true;$('m').innerHTML=G.ran;if(++num>10)end('Bravo !')}
+function pc(){var h='<table>',r,c,i;for(r=0;r<7;r++){h+='<tr>';for(c=0;c<7;c++){i=r*7+c;var dot=r%2==0&&c%2==0,edge=(r+c)%2==1;h+='<td onclick="pl('+i+')" style="border:0;width:'+(c%2?16:7)+'vw;height:'+(r%2?16:7)+'vw;background:'+(dot||edge&&B[i]?'#000':edge?'#ddd':'#fff')+'">'+(r%2&&c%2&&B[i]?PC[B[i]]:'')+'</td>'}h+='</tr>'}$('q').innerHTML=h+'</table>';if(!done)$('m').innerHTML='Au tour de '+PC[who]}
+function pl(i){var r=Math.floor(i/7),c=i%7;if(done||(r+c)%2!=1||B[i])return;B[i]=who;var got=0;[8,10,12,22,24,26,36,38,40].forEach(function(b){if(!B[b]&&B[b-1]&&B[b+1]&&B[b-7]&&B[b+7]){B[b]=who;sc[who]++;got++}});if(!got)who=3-who;pc();if(sc[1]+sc[2]==9)end(sc[1]>sc[2]?'● gagne':'○ gagne')}
+function nv(){cells(5,'nt',function(i){return B[i]?(hid.indexOf(i)>=0?'■':'~'):''})}
+function nt(i){if(done||B[i])return;B[i]=1;if(hid.indexOf(i)>=0)hits++;nv();if(hits==hid.length)end('Tous les bateaux sont trouvés !')}
+function three(a,r){return mix(a.filter(function(x){return x!==r})).slice(0,3)}
+var NEW={
+let:['La bonne lettre',function(){var l=A[rnd(A.length)];quiz(l,l,three(A,l))}],
+syl:['Fabrique la syllabe',function(){var c='lmrsptv'.split(''),v='aeiou'.split(''),x=c[rnd(7)],y=v[rnd(5)];quiz('Fabrique « '+x+y+' »<div id="t"></div>','',[]);good=x+y;var t='';$('z').innerHTML=mix([x,c[(c.indexOf(x)+1)%7],y,v[(v.indexOf(y)+1)%5]]).map(function(k){return btn(k,"sy('"+k+"')")}).join('')}],
+maj:['Majuscules',function(){var l=[];mix(A.slice()).slice(0,6).forEach(function(c){l.push([c,c],[c,c.toUpperCase()])});mem(l)}],
+rim:['La rime',function(){var p=mix([['moto','photo'],['bateau','gâteau'],['sapin','lapin'],['lune','prune'],['rat','chat'],['poule','boule']]);quiz('Qui rime avec<br>'+p[0][0]+' ?',p[0][1],[p[1][1],p[2][1],p[3][1]])}],
+add:['Additions',function(){var a=1+rnd(5),b=1+rnd(4),s=a+b;quiz(new Array(a+1).join('★')+'<br>+<br>'+new Array(b+1).join('★'),s,three([1,2,3,4,5,6,7,8,9],s))}],
+plus:['Le plus grand tas',function(){var a=mix([1,2,3,4,5,6,7,8]).slice(0,3),m=Math.max.apply(null,a);$('q').innerHTML='Où y en a-t-il le plus ?';choices(a.map(function(n){return [n,new Array(n+1).join('•')]}),m)}],
+ran:['Ranger les nombres',function(){num=1;rg()}],
+mem:['Memory des formes',function(){var l=[];S.forEach(function(f){l.push([f,f],[f,f])});mem(l)}],
+taq:['Taquin',function(){B=[1,2,3,4,5,6,7,8,0];for(var n=0;n<30||B.join('')=='123456780';n++){var o=[0,1,2,3,4,5,6,7,8].filter(adj);swap(o[rnd(o.length)])}tq()}],
+sud:['Mini-sudoku',function(){var n=mix([1,2,3,4]),p=[0,1,2,3,2,3,0,1,1,0,3,2,3,2,1,0];sol=p.map(function(x){return n[x]});B=sol.slice();hid=[rnd(2)*4+rnd(2)];[2,5,8,11,13,15].forEach(function(i){if(hid.indexOf(i)<0)hid.push(i)});hid.forEach(function(i){B[i]=0});sk();$('z').innerHTML='Touche une case vide pour changer la forme'}],
+omb:['Les ombres',function(){var w=mix(W.slice(1).filter(function(x){return x[0]!='vé'}));$('q').innerHTML=svg(w[0][2]).replace('fill="none"','fill="#000"');choices([0,1,2].map(function(i){return [i,svg(w[i][2])]}),0)}],
+car:['Points et carrés (à deux)',function(){zero(49);who=1;sc=[0,0,0];pc()}],
+nav:['Trouve les bateaux',function(){zero(25);hits=0;var a=rnd(5)*5+rnd(4),l=[a,a+1];while(l.length<4){var x=rnd(25);if(l.indexOf(x)<0)l.push(x)}hid=l;nv()}]};
+var typedS='';
+function sy(k){typedS=(typedS+k).slice(-2);$('t').innerHTML=typedS;if(typedS.length==2){if(typedS==good){typedS='';answer(true)}else $('m').innerHTML='Essaie encore'}}
+Object.keys(NEW).forEach(function(k){G[k]=NEW[k][0];EX[k]=function(){zeroQ();typedS='';NEW[k][1]()}});
+function zeroQ(){done=false;$('z').innerHTML='';$('q').innerHTML=''}
+var CAT={'Lecture':'let syl maj rim mot des pen','Nombres':'cpt add plus ran','Logique':'intr suite lab mem taq sud omb nav','À jouer':'mor p4 dam car'};
+var k,h='<h1>Jeux enfant</h1>';for(k in CAT){h+='<h1>'+k+'</h1>';CAT[k].split(' ').forEach(function(g){h+='<a href="#" style="display:inline-block;width:38%;margin:5px;vertical-align:top;font-size:24px" onclick="play(\''+g+'\');return false">'+G[g]+'</a>'})}$('nav').innerHTML=h+'<br><a href="../index.html">Retour</a>';
+</script></body></html>
