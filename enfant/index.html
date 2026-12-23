@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jeux enfant</title><link rel="stylesheet" href="../s.css"><style>
-#z button{font-size:11vw;min-width:22vw;min-height:20vw;vertical-align:middle}#q{font-size:12vw;margin:12px;line-height:1.3}#z svg{width:22vw;height:22vw}#q svg{width:45vw;height:45vw}#q td{width:12vw;height:12vw;font-size:8vw}#nav a.ic{display:inline-block;width:28vw;min-height:28vw;margin:1.2vw;padding:4px 0;vertical-align:top;font-size:16px;border-radius:14px}#nav a.ic b{display:block;height:17vw;line-height:17vw;font-size:9vw;white-space:nowrap}#nav a.ic svg{width:15vw;height:15vw;vertical-align:middle}.mor #q td{width:29vw;height:29vw;font-size:20vw;border-width:4px}.p4 #q td{width:13.5vw;height:13.5vw;font-size:11vw;border-width:3px}.dam #q td{width:15.5vw;height:15.5vw;font-size:12vw}.mem #q td,.maj #q td{width:23vw;height:23vw;font-size:13vw;border-width:4px}.taq #q td,.sud #q td{width:23vw;height:23vw;font-size:13vw;border-width:4px}#m{font-size:26px;font-weight:bold}</style></head><body>
-<div id="nav" class="menu"></div><div id="g" style="display:none"><a href="#" onclick="home();return false">Jeux</a><p id="m"></p><div id="q"></div><div id="z"></div></div><script>
+#z button{font-size:11vw;min-width:22vw;min-height:20vw;vertical-align:middle}#q{font-size:12vw;margin:12px;line-height:1.3}#z svg{width:22vw;height:22vw}#q svg{width:45vw;height:45vw}#q td{width:12vw;height:12vw;font-size:8vw}#nav a.ic{display:inline-block;width:28vw;min-height:28vw;margin:1.2vw;padding:4px 0;vertical-align:top;font-size:16px;border-radius:14px}#nav a.ic b{display:block;height:17vw;line-height:17vw;font-size:9vw;white-space:nowrap}#nav a.ic svg{width:15vw;height:15vw;vertical-align:middle}.mor #q td{width:29vw;height:29vw;font-size:20vw;border-width:4px}.p4 #q td{width:13.5vw;height:13.5vw;font-size:11vw;border-width:3px}.dam #q td{width:15.5vw;height:15.5vw;font-size:12vw}.mem #q td,.maj #q td{width:23vw;height:23vw;font-size:13vw;border-width:4px}.taq #q td,.sud #q td{width:23vw;height:23vw;font-size:13vw;border-width:4px}#m{font-size:26px;font-weight:bold}#z button.key{font-size:5vw;width:12vw;min-width:0;min-height:0;height:7vh;padding:0;margin:3px;border-width:2px;border-radius:8px;box-shadow:none}.pen #q,.cop #q,.trou #q{font-size:7vw;margin:2px;line-height:1.2}.pen #q svg,.cop #q svg,.trou #q svg{width:20vh;height:20vh}.pen p,.cop p,.trou p{margin:0}.pen #m,.cop #m,.trou #m{font-size:20px}.cop #z button{font-size:8vw;min-width:14vw;min-height:12vw;padding:4px}</style></head><body>
+<div id="nav" class="menu"></div><div id="g" style="display:none"><a href="#" onclick="home();return false">Jeux</a><p id="m"></p><div id="q"></div><div id="z"></div><div id="r"></div></div><script>
 function $(i){return document.getElementById(i)}
 function rnd(n){return Math.floor(Math.random()*n)}
 function mix(a){for(var i=a.length-1;i>0;i--){var j=rnd(i+1),x=a[i];a[i]=a[j];a[j]=x}return a}
@@ -23,16 +23,17 @@ function home(){$('g').style.display='none';$('nav').style.display='block'}
 var stars=0,last='';
 function play(k){cur=k;$('g').className=k;$('nav').style.display='none';$('g').style.display='block';next()}
 function btn(label,call){return '<button onclick="'+call+'">'+label+'</button>'}
-function answer(ok){if(ok){stars++;$('m').innerHTML='<span style="font-size:14vw">★</span><br>Bravo ! '+stars+' ★';$('z').innerHTML=btn('Encore','next()')}else $('m').innerHTML='Essaie encore'}
+function again(){$('r').innerHTML=btn('Rejouer','next()')}
+function answer(ok){if($('r').innerHTML)return;if(ok){stars++;$('m').innerHTML='Bravo ! '+stars+' ★';again()}else $('m').innerHTML='Réessaye'}
 function choices(list,right){$('z').innerHTML=mix(list).map(function(x){return btn(x[1],'answer('+(x[0]===right)+')')}).join('')}
-function next(){var q=$('q'),z=$('z'),m=$('m'),w=mix(W.slice()),s=mix(S.slice()),i,n,h;if(w[0][0]==last)w.push(w.shift());last=w[0][0];m.innerHTML=G[cur];
+function next(){$('r').innerHTML='';var q=$('q'),z=$('z'),m=$('m'),w=mix(W.slice()),s=mix(S.slice()),i,n,h;if(w[0][0]==last)w.push(w.shift());last=w[0][0];m.innerHTML=G[cur];
 if(cur=='mot'){q.innerHTML=w[0][0]+w[0][1];choices([0,1,2].map(function(i){return [i,svg(w[i][2])]}),0)}
 if(cur=='des'){good=w[0][0]+w[0][1];typed='';q.innerHTML=svg(w[0][2])+'<div id="t">&nbsp;</div>';var p=[w[0][0],w[0][1]];if(Math.random()<.8)p.reverse();z.innerHTML=p.map(function(x){return btn(x,"syl(this,'"+x+"')")}).join('')}
 if(cur=='cpt'){n=1+rnd(9);h='';for(i=0;i<n;i++)h+='★ ';q.innerHTML=h;var o=[n];while(o.length<3){i=1+rnd(9);if(o.indexOf(i)<0)o.push(i)}choices(o.map(function(x){return [x,x]}),n)}
 if(cur=='intr'){q.innerHTML='Lequel est différent ?';choices([[0,s[0]],[0,s[0]],[0,s[0]],[1,s[1]]],1)}
 if(cur=='suite'){q.innerHTML=[s[0],s[1],s[0],s[1],s[0],'?'].join(' ');choices([[0,s[0]],[1,s[1]],[2,s[2]]],1)}
 if(cur=='lab')newMaze();if(EX[cur])EX[cur]()}
-function syl(b,x){b.disabled=true;typed+=x;$('t').innerHTML=typed;if(b.parentNode.querySelectorAll('button:not([disabled])').length==0){if(typed==good)answer(true);else{$('m').innerHTML='Essaie encore';$('z').innerHTML=btn('Recommencer','retry()')}}}
+function syl(b,x){b.disabled=true;typed+=x;$('t').innerHTML=typed;if(b.parentNode.querySelectorAll('button:not([disabled])').length==0){if(typed==good)answer(true);else{$('m').innerHTML='Réessaye';$('z').innerHTML=btn('Recommencer','retry()')}}}
 function retry(){typed='';$('t').innerHTML='&nbsp;';$('m').innerHTML=G[cur];var a=good,w=W.filter(function(x){return x[0]+x[1]==a})[0];$('z').innerHTML=[w[1],w[0]].map(function(x){return btn(x,"syl(this,'"+x+"')")}).join('')}
 var N=7;
 function newMaze(){var i;maze=[];for(i=0;i<N*N;i++)maze.push(1);(function dig(x,y){maze[y*N+x]=0;mix([[2,0],[-2,0],[0,2],[0,-2]]).forEach(function(d){var a=x+d[0],b=y+d[1];if(a>=0&&b>=0&&a<N&&b<N&&maze[b*N+a]){maze[(y+d[1]/2)*N+x+d[0]/2]=0;dig(a,b)}})})(0,0);pos=0;goal=N*N-1;drawMaze();
@@ -41,7 +42,7 @@ function drawMaze(){var h='<table>',r,c,i;for(r=0;r<N;r++){h+='<tr>';for(c=0;c<N
 function go(x,y){var a=pos%N+x,b=Math.floor(pos/N)+y;if(pos==goal||a<0||b<0||a>=N||b>=N||maze[b*N+a])return;pos=b*N+a;drawMaze();if(pos==goal)answer(true)}
 var B,sel,done,word,found,lives,chain;
 function board(n,cols,cell,act){var h='<table>',i,r=B.length/cols;for(i=0;i<B.length;i++){if(i%cols==0)h+='<tr>';h+='<td onclick="'+act+'('+i+')" '+cell(i)+'</td>'}$('q').innerHTML=h+'</table>'}
-function end(t){done=true;$('m').innerHTML=t;$('z').innerHTML=btn('Rejouer','next()')}
+function end(t){done=true;$('m').innerHTML=t;again()}
 var PC=['','●','○'];
 function win(cols,p,len){var r=B.length/cols;return B.some(function(v,i){if(v!=p)return false;return [[1,0],[0,1],[1,1],[-1,1]].some(function(d){for(var k=1;k<len;k++){var x=i%cols+d[0]*k,y=Math.floor(i/cols)+d[1]*k;if(x<0||x>=cols||y>=r||B[y*cols+x]!=p)return false}return true})})}
 function free(cols){var o=[],i,j;if(cols==3){for(i=0;i<9;i++)if(!B[i])o.push(i)}else for(i=0;i<7;i++)for(j=5;j>=0;j--)if(!B[j*7+i]){o.push(j*7+i);break}return o}
@@ -58,7 +59,7 @@ function over(){if(B.some(function(v,i){return v==1&&i<6})||!all(2).length){end(
 function dt(i){if(done)return;var m=sel<0?null:moves(sel,chain).filter(function(m){return m.to==i})[0];
 if(!m){if(!chain&&B[i]==1)sel=i;return dd()}
 apply(m,sel);if(m.eat!==undefined&&moves(m.to,true).length){sel=m.to;chain=true;return dd()}sel=-1;chain=false;if(!over()){var l=all(2),e=l.filter(function(m){return m.eat!==undefined});if(e.length)l=e;var c=l[rnd(l.length)];apply(c,c.from);while(c.eat!==undefined&&moves(c.to,true).length){var n=moves(c.to,true)[0];apply(n,c.to);c=n}over()}dd()}
-function pend(){var w=W[rnd(W.length)];word=(w[0]+w[1]).replace('é','e').toUpperCase();found={};lives=7;$('q').innerHTML=svg(w[2])+'<div id="t"></div><div id="l"></div>';$('z').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c){return '<button style="font-size:7vw;min-width:13vw;min-height:11vw;padding:4px" onclick="letter(this,\''+c+'\')">'+c+'</button>'}).join('');show()}
+function pend(){var w=W[rnd(W.length)];word=plain((w[0]+w[1]).toUpperCase());found={};lives=7;$('q').innerHTML=svg(w[2])+'<div id="t"></div><div id="l"></div>';$('z').innerHTML='ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(function(c){return '<button class="key" onclick="letter(this,\''+c+'\')">'+c+'</button>'}).join('');show()}
 function show(){$('t').innerHTML=word.split('').map(function(c){return found[c]?c:'_'}).join(' ');$('l').innerHTML=new Array(lives+1).join('♥')}
 function letter(b,c){if(done)return;b.disabled=true;found[c]=1;if(word.indexOf(c)<0)lives--;show();if(word.split('').every(function(c){return found[c]}))end('Bravo !');else if(!lives)end('Le mot était '+word)}
 function zero(n){B=[];for(var i=0;i<n;i++)B.push(0);done=false;$('z').innerHTML=''}
@@ -78,7 +79,7 @@ function tm(i){if(done||!adj(i))return;swap(i);tq();if(B.join('')=='123456780')e
 function sk(){cells(4,'sc4',function(i){return B[i]?S[B[i]-1]:''})}
 function sc4(i){if(done||hid.indexOf(i)<0)return;B[i]=(B[i]+1)%5;sk();if(B.every(function(v,j){return v==sol[j]}))end('Bravo !')}
 function rg(){$('q').innerHTML='Touche les nombres dans l’ordre';$('z').innerHTML=mix([1,2,3,4,5,6,7,8,9,10]).map(function(n){return btn(n,'rt(this,'+n+')')}).join('')}
-function rt(b,n){if(n!=num)return $('m').innerHTML='Essaie encore';b.disabled=true;$('m').innerHTML=G.ran;if(++num>10)end('Bravo !')}
+function rt(b,n){if(n!=num)return $('m').innerHTML='Réessaye';b.disabled=true;$('m').innerHTML=G.ran;if(++num>10)end('Bravo !')}
 function pc(){var h='<table>',r,c,i;for(r=0;r<7;r++){h+='<tr>';for(c=0;c<7;c++){i=r*7+c;var dot=r%2==0&&c%2==0,edge=(r+c)%2==1;h+='<td onclick="pl('+i+')" style="border:0;width:'+(c%2?16:7)+'vw;height:'+(r%2?16:7)+'vw;background:'+(dot||edge&&B[i]?'#000':edge?'#ddd':'#fff')+'">'+(r%2&&c%2&&B[i]?PC[B[i]]:'')+'</td>'}h+='</tr>'}$('q').innerHTML=h+'</table>';if(!done)$('m').innerHTML='Au tour de '+PC[who]}
 function pl(i){var r=Math.floor(i/7),c=i%7;if(done||(r+c)%2!=1||B[i])return;B[i]=who;var got=0;[8,10,12,22,24,26,36,38,40].forEach(function(b){if(!B[b]&&B[b-1]&&B[b+1]&&B[b-7]&&B[b+7]){B[b]=who;sc[who]++;got++}});if(!got)who=3-who;pc();if(sc[1]+sc[2]==9)end(sc[1]>sc[2]?'● gagne':'○ gagne')}
 function nv(){cells(5,'nt',function(i){return B[i]?(hid.indexOf(i)>=0?'■':'~'):''})}
@@ -99,12 +100,12 @@ omb:['Les ombres',function(){var w=mix(W.slice(1).filter(function(x){return x[0]
 car:['Points et carrés (à deux)',function(){zero(49);who=1;sc=[0,0,0];pc()}],
 nav:['Trouve les bateaux',function(){zero(25);hits=0;var a=rnd(5)*5+rnd(4),l=[a,a+1];while(l.length<4){var x=rnd(25);if(l.indexOf(x)<0)l.push(x)}hid=l;nv()}]};
 var typedS='';
-function sy(k){typedS=(typedS+k).slice(-2);$('t').innerHTML=typedS;if(typedS.length==2){if(typedS==good){typedS='';answer(true)}else $('m').innerHTML='Essaie encore'}}
+function sy(k){typedS=(typedS+k).slice(-2);$('t').innerHTML=typedS;if(typedS.length==2){if(typedS==good){typedS='';answer(true)}else $('m').innerHTML='Réessaye'}}
 Object.keys(NEW).forEach(function(k){G[k]=NEW[k][0];EX[k]=function(){zeroQ();typedS='';NEW[k][1]()}});
 function zeroQ(){done=false;$('z').innerHTML='';$('q').innerHTML=''}
 var CAT={'Lecture':'let syl maj rim mot des pen','Nombres':'cpt add plus ran','Logique':'intr suite lab mem taq sud omb nav','À jouer':'mor p4 dam car'};
 var IC={let:'a',syl:'ma',maj:'A A',rim:'♫',mot:svg(W[2][2]),des:svg(W[0][2]),pen:'_ a',cpt:'123',add:'1+2',plus:'•••',ran:'1→9',intr:'●●■',suite:'●■●',lab:svg(pa('M10 10H90V90H10M30 10V70H70V30H50V50')),mem:'★?',taq:svg(pa('M10 10H90V90H10ZM37 10V90M63 10V90M10 37H90M10 63H90')),sud:'▲◆',omb:svg(W[3][2]).replace('fill="none"','fill="#000"'),nav:svg(W[4][2]),mor:'×○',p4:'●○',dam:svg(pa('M10 10H90V90H10ZM50 10V90M10 50H90')+'<path fill="#000" d="M10 10H50V50H10ZM50 50H90V90H50Z"/>'),car:svg(ci(20,20,6)+ci(80,20,6)+ci(20,80,6)+ci(80,80,6)+pa('M20 20H80V80H20Z'))};
-var N2={syb:['Compte les syllabes',function(){var w=W[rnd(W.length)];quiz(svg(w[2]),2,[1,3])},'1 2 3'],
+var N2={syb:['Compte les syllabes',function(){var w=W[rnd(W.length)];var n=SY[w[0]];quiz(svg(w[2]),n,three([1,2,3],n))},'1 2 3'],
 pre:['La première lettre',function(){var w=W[rnd(W.length)],c=w[0].charAt(0);quiz(svg(w[2]),c,three(A,c))},'?a'],
 de:['Le dé',function(){var n=1+rnd(6);quiz('⚀⚁⚂⚃⚄⚅'.charAt(n-1),n,three([1,2,3,4,5,6],n))},'⚄'],
 cinq:['Pour faire 5',function(){var n=1+rnd(4);quiz(new Array(n+1).join('●')+new Array(6-n).join('○')+'<br>'+n+' + ? = 5',5-n,three([1,2,3,4],5-n))},'+5'],
@@ -113,5 +114,24 @@ dg:['Gauche ou droite',function(){var d=rnd(2);quiz(d?'➡':'⬅',d?'Droite':'Ga
 function hide(){var i=rnd(4),x=hid[i];$('q').innerHTML=hid.filter(function(y){return y!==x}).join(' ');choices(hid.map(function(y){return [y,y]}),x)}
 Object.keys(N2).forEach(function(k){G[k]=N2[k][0];IC[k]=N2[k][2];EX[k]=function(){zeroQ();N2[k][1]()}});
 CAT.Lecture+=' syb pre';CAT.Nombres+=' de cinq';CAT.Logique+=' kim dg';
+W.push(['la','pin',ci(50,68,24)+pa('M38 48C24 10 40 4 46 45M62 48C76 10 60 4 54 45')+ci(42,64,3)+ci(58,64,3)+pa('M44 76Q50 82 56 76')],
+['pom','me',pa('M50 30C20 14 6 50 24 76C36 96 46 86 50 86C54 86 64 96 76 76C94 50 80 14 50 30ZM50 30L56 8')],
+['ro','bot',pa('M28 20H72V48H28ZM22 54H78V82H22ZM50 20V6M34 82V96M66 82V96')+ci(40,34,4)+ci(60,34,4)],
+['tas','se',pa('M20 34H70V70Q70 86 45 86Q20 86 20 70ZM70 44Q92 46 70 68M36 10V24M52 10V24')],
+['li','vre',pa('M50 22C38 12 20 12 8 18V82C20 76 38 76 50 86C62 76 80 76 92 82V18C80 12 62 12 50 22ZM50 22V86')],
+['nu','age',pa('M24 74C4 74 6 46 26 48C24 22 60 18 64 40C92 32 100 74 74 74Z')],
+['ca','deau',pa('M16 38H84V88H16ZM50 38V88M16 56H84M50 38C20 6 28 40 50 38C72 40 80 6 50 38')],
+['fu','sée',pa('M50 6C70 26 66 56 62 74H38C34 56 30 26 50 6ZM38 56L20 82L38 74M62 56L80 82L62 74M44 80L50 96L56 80')+ci(50,36,8)]);
+var SY={mo:2,'vé':2,lu:1,sa:2,ba:2,bal:2,mai:2,au:2,so:2,pois:2,la:2,pom:1,ro:2,tas:1,li:1,nu:2,ca:2,fu:2};
+function wd(w){return (w[0]+w[1]).toUpperCase()}
+function plain(t){return t.replace(/É/g,'E')}
+var tgt,pos2;
+function spell(w,shown,letters){tgt=shown;pos2=0;$('q').innerHTML=svg(w[2])+'<div id="t">'+letters+'</div>'}
+var N3={cop:['Écris le mot',function(){var w=W[rnd(W.length)],t=plain(wd(w));tgt=t;pos2=0;$('q').innerHTML=svg(w[2])+'<div>'+wd(w)+'</div><div id="t">&nbsp;</div>';$('z').innerHTML=mix(t.split('')).map(function(c){return btn(c,"cp(this,'"+c+"')")}).join('')},'ABC'],
+trou:['La lettre manquante',function(){var w=W[rnd(W.length)],t=plain(wd(w)),i=rnd(t.length),c=t.charAt(i);quiz(svg(w[2])+'<div>'+t.slice(0,i)+'_'+t.slice(i+1)+'</div>',c,three(A.join('').toUpperCase().split(''),c))},'A_C'],
+ap:['Le nombre d’après',function(){var n=1+rnd(8);quiz(n+' ➜ ?',n+1,three([1,2,3,4,5,6,7,8,9,10],n+1))},'4,?']};
+function cp(b,c){if(tgt.charAt(pos2)!=c)return $('m').innerHTML='Réessaye';b.disabled=true;pos2++;$('t').innerHTML=tgt.slice(0,pos2);$('m').innerHTML=G.cop;if(pos2==tgt.length)answer(true)}
+Object.keys(N3).forEach(function(k){G[k]=N3[k][0];IC[k]=N3[k][2];EX[k]=function(){zeroQ();N3[k][1]()}});
+CAT.Lecture+=' cop trou';CAT.Nombres+=' ap';
 var k,h='<h1>Jeux enfant</h1>';for(k in CAT){h+='<h1>'+k+'</h1>';CAT[k].split(' ').forEach(function(g){h+='<a href="#" class="ic" onclick="play(\''+g+'\');return false"><b>'+IC[g]+'</b>'+G[g]+'</a>'})}$('nav').innerHTML=h+'<br><a href="../index.html">Retour</a>';
 </script></body></html>
