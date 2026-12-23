@@ -104,5 +104,14 @@ Object.keys(NEW).forEach(function(k){G[k]=NEW[k][0];EX[k]=function(){zeroQ();typ
 function zeroQ(){done=false;$('z').innerHTML='';$('q').innerHTML=''}
 var CAT={'Lecture':'let syl maj rim mot des pen','Nombres':'cpt add plus ran','Logique':'intr suite lab mem taq sud omb nav','À jouer':'mor p4 dam car'};
 var IC={let:'a',syl:'ma',maj:'A A',rim:'♫',mot:svg(W[2][2]),des:svg(W[0][2]),pen:'_ a',cpt:'123',add:'1+2',plus:'•••',ran:'1→9',intr:'●●■',suite:'●■●',lab:svg(pa('M10 10H90V90H10M30 10V70H70V30H50V50')),mem:'★?',taq:svg(pa('M10 10H90V90H10ZM37 10V90M63 10V90M10 37H90M10 63H90')),sud:'▲◆',omb:svg(W[3][2]).replace('fill="none"','fill="#000"'),nav:svg(W[4][2]),mor:'×○',p4:'●○',dam:svg(pa('M10 10H90V90H10ZM50 10V90M10 50H90')+'<path fill="#000" d="M10 10H50V50H10ZM50 50H90V90H50Z"/>'),car:svg(ci(20,20,6)+ci(80,20,6)+ci(20,80,6)+ci(80,80,6)+pa('M20 20H80V80H20Z'))};
+var N2={syb:['Compte les syllabes',function(){var w=W[rnd(W.length)];quiz(svg(w[2]),2,[1,3])},'1 2 3'],
+pre:['La première lettre',function(){var w=W[rnd(W.length)],c=w[0].charAt(0);quiz(svg(w[2]),c,three(A,c))},'?a'],
+de:['Le dé',function(){var n=1+rnd(6);quiz('⚀⚁⚂⚃⚄⚅'.charAt(n-1),n,three([1,2,3,4,5,6],n))},'⚄'],
+cinq:['Pour faire 5',function(){var n=1+rnd(4);quiz(new Array(n+1).join('●')+new Array(6-n).join('○')+'<br>'+n+' + ? = 5',5-n,three([1,2,3,4],5-n))},'+5'],
+kim:['Qui a disparu ?',function(){var l=mix(S.slice()).slice(0,4);$('q').innerHTML=l.join(' ');$('z').innerHTML=btn('Cacher','hide()');hid=l},'●?'],
+dg:['Gauche ou droite',function(){var d=rnd(2);quiz(d?'➡':'⬅',d?'Droite':'Gauche',[d?'Gauche':'Droite'])},'⬅➡']};
+function hide(){var i=rnd(4),x=hid[i];$('q').innerHTML=hid.filter(function(y){return y!==x}).join(' ');choices(hid.map(function(y){return [y,y]}),x)}
+Object.keys(N2).forEach(function(k){G[k]=N2[k][0];IC[k]=N2[k][2];EX[k]=function(){zeroQ();N2[k][1]()}});
+CAT.Lecture+=' syb pre';CAT.Nombres+=' de cinq';CAT.Logique+=' kim dg';
 var k,h='<h1>Jeux enfant</h1>';for(k in CAT){h+='<h1>'+k+'</h1>';CAT[k].split(' ').forEach(function(g){h+='<a href="#" class="ic" onclick="play(\''+g+'\');return false"><b>'+IC[g]+'</b>'+G[g]+'</a>'})}$('nav').innerHTML=h+'<br><a href="../index.html">Retour</a>';
 </script></body></html>
