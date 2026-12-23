@@ -5,7 +5,8 @@ var B,done,n,g=location.hash.slice(1)||'taq',sec,guess,tries;
 var T={taq:'Taquin',lum:'Lumières',code:'Code secret',oth:'Othello'};
 function grid(w,f){var h='<table>',i;for(i=0;i<B.length;i++){if(i%w==0)h+='<tr>';h+='<td onclick="tap('+i+')">'+f(i)+'</td>'}$('q').innerHTML=h+'</table>'}
 function near(i,w){var o=[];if(i%w)o.push(i-1);if(i%w<w-1)o.push(i+1);if(i>=w)o.push(i-w);if(i<w*w-w)o.push(i+w);return o}
-function msg(t){$('m').innerHTML=t}
+function messageResultat(t,fin){var m=document.getElementById('m');m.innerHTML=t;m.className=fin?'resultat':'';document.body.className=fin?'jeu-resultat':'';}
+function msg(t){messageResultat(t,/Bravo|Réessaye|Gagné|Perdu|Égalité|gagne|Code :/i.test(t))}
 function flips(i,p){var o=[],x=i%8,y=Math.floor(i/8),a,b;if(B[i])return o;for(a=-1;a<2;a++)for(b=-1;b<2;b++){var l=[],c=x+a,d=y+b;while((a||b)&&c>=0&&d>=0&&c<8&&d<8&&B[d*8+c]==3-p){l.push(d*8+c);c+=a;d+=b}if(l.length&&c>=0&&d>=0&&c<8&&d<8&&B[d*8+c]==p)o=o.concat(l)}return o}
 function moves(p){var o=[];for(var i=0;i<64;i++)if(flips(i,p).length)o.push(i);return o}
 function put(i,p){flips(i,p).concat(i).forEach(function(j){B[j]=p})}

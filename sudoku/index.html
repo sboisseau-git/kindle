@@ -4,7 +4,7 @@ function solvable(p){var a=p.slice(),m=true,i,o;while(m){m=false;for(i=0;i<81;i+
 function order(){var o=[];shuffle([0,1,2]).forEach(function(b){shuffle([0,1,2]).forEach(function(r){o.push(b*3+r)})});return o}
 function start(){var R=order(),C=order(),N=shuffle([1,2,3,4,5,6,7,8,9]),i,x;v=[];R.forEach(function(r){C.forEach(function(c){v.push(N[(r*3+Math.floor(r/3)+c)%9])})});
 var l=[];for(i=0;i<81;i++)l.push(i);shuffle(l);for(i=0;i<81;i++){x=v[l[i]];v[l[i]]=0;if(!solvable(v))v[l[i]]=x}
-fix=v.map(function(n){return n>0});sel=-1;$('m').innerHTML='Touchez une case puis un chiffre';draw()}
+fix=v.map(function(n){return n>0});sel=-1;messageResultat('Touchez une case puis un chiffre',/Bravo|Réessaye|Gagné|Perdu|Égalité|gagne|grille réussie|reste des erreurs|mot était|finie/i.test('Touchez une case puis un chiffre'));draw()}
 function draw(){for(var i=0;i<81;i++){var e=$('c'+i);e.innerHTML=v[i]||'';e.style.fontWeight=fix[i]?'bold':'normal';e.style.background=i==sel?'#000':fix[i]?'#ddd':'#fff';e.style.color=i==sel?'#fff':'#000';e.style.borderRightWidth=i%3==2?'4px':'1px';e.style.borderBottomWidth=Math.floor(i/9)%3==2?'4px':'1px';e.style.borderLeftWidth=i%9?'1px':'4px';e.style.borderTopWidth=i<9?'4px':'1px'}}
 function tap(i){if(!fix[i]){sel=i;draw()}}
 function put(n){if(sel<0)return;v[sel]=n;draw();if(v.indexOf(0)<0){var ok=v.every(function(x,i){v[i]=0;var r=cand(v,i).indexOf(x)>=0;v[i]=x;return r});$('m').innerHTML=ok?'Bravo, grille réussie !':'Il reste des erreurs'}}

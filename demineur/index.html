@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Démineur</title><link rel="stylesheet" href="../s.css"></head><body><div id="top"><a href="../index.html">Menu</a> <button onclick="start()">Rejouer</button><p id="m">Démineur</p></div><table id="g"></table><div id="bot"><button id="f" onclick="flagMode()">Mode drapeau</button></div><script src="../c.js"></script><script>var N=9,K=10,mine,open,flag,over,f=false,first;
 function near(i){var o=[],r=Math.floor(i/N),c=i%N,a,b;for(a=r-1;a<=r+1;a++)for(b=c-1;b<=c+1;b++)if(a>=0&&b>=0&&a<N&&b<N&&a*N+b!=i)o.push(a*N+b);return o}
 function count(i){return near(i).filter(function(j){return mine[j]}).length}
-function start(){mine={};open={};flag={};over=false;first=true;$('m').innerHTML=K+' mines';draw()}
+function start(){mine={};open={};flag={};over=false;first=true;messageResultat(K+' mines',/Bravo|Réessaye|Gagné|Perdu|Égalité|gagne|grille réussie|reste des erreurs|mot était|finie/i.test(K+' mines'));draw()}
 function place(s){var l=[],i,z=near(s).concat(s);for(i=0;i<N*N;i++)if(z.indexOf(i)<0)l.push(i);shuffle(l).slice(0,K).forEach(function(j){mine[j]=1});first=false}
 function dig(i){if(open[i]||flag[i])return;open[i]=1;if(!mine[i]&&!count(i))near(i).forEach(dig)}
 function tap(i){if(over||open[i])return;if(f){flag[i]=!flag[i]}else if(!flag[i]){if(first)place(i);dig(i);if(mine[i]){over=true;$('m').innerHTML='Perdu !'}else if(Object.keys(open).length==N*N-K){over=true;$('m').innerHTML='Gagné !'}}draw()}
